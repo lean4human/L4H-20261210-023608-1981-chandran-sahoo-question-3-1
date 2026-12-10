@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $N\\ge 2$, let $a(N)$ count the distinct prime divisors of $N$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "N.primeFactors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $\\Gamma(\\mathbb Z/N\\mathbb Z)$ are the nonzero residues $x$ for which some nonzero residue $y$ satisfies $xy=0$ modulo $N$.",
+      "id": "vertex-domain",
+      "lean_fragment": "{x : ZMod N // x ≠ 0 ∧ ∃ y : ZMod N, y ≠ 0 ∧ x * y = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices are adjacent exactly when their product is zero modulo $N$.",
+      "id": "adjacency",
+      "lean_fragment": "Adj u v := u ≠ v ∧ u.val * v.val = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cubicity $\\operatorname{cub}(G)$ is the least dimension $d\\ge 0$ of a closed unit-cube representation of $G$. Such a representation assigns each vertex $v$ a vector $f(v)\\in\\mathbb R^d$ and requires that distinct $u,v$ be adjacent exactly when $|f(u)_i-f(v)_i|\\le 1$ for every coordinate $i$.",
+      "id": "cube-representation",
+      "lean_fragment": "∀ u v, u ≠ v → (G.Adj u v ↔ ∀ k, |f u k - f v k| ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the equivalent base-two formulation, the proposed bound requires natural numbers $C$ and $N_0$ such that for every integer $N\\ge\\max\\{2,N_0\\}$ the graph $\\Gamma(\\mathbb Z/N\\mathbb Z)$ admits a closed unit-cube representation of some dimension $d$ with",
+      "id": "uniform-eventual-quantifiers",
+      "lean_fragment": "∃ C N₀ : ℕ, ∀ (N : ℕ), 2 ≤ N → N₀ ≤ N →\n    ∃ (d : ℕ) (f : ChandranSahooCubicity.Vertex N → Fin d → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d\\le C\\bigl(a(N)+\\lceil\\log_2 N\\rceil\\bigr).$$",
+      "id": "upper-bound",
+      "lean_fragment": "d ≤ C * (N.primeFactors.card + Nat.clog 2 N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the right-hand upper estimate through existence of exact closed unit-cube representations with one uniform natural constant and cutoff. The recorded TrureTuring result negates this same proposition and is suitable for a subsequent disproof submission.",
+      "credit": "L. Sunil Chandran and Suraj Kumar Sahoo posed Question 3.1 in Boxicity of Zero Divisor Graphs, arXiv:2505.12376v1 (18 May 2025), p. 10. Corollary 2.9 is theirs. The later formal refutation is the pinned TrureTuring declaration ChandranSahooCubicityRefutation.result.",
+      "motivation": "Question 3.1 asks whether the cubicity upper estimate for zero-divisor graphs can be improved from the product a⌈log N⌉ in Corollary 2.9 to the additive order a + log N uniformly in N.",
+      "statement": "Does $\\operatorname{cub}(\\Gamma(\\mathbb Z/N\\mathbb Z))=O(a(N)+\\log N)$ hold uniformly as $N\\to\\infty$? In the equivalent base-two formulation, the proposed bound requires natural numbers $C$ and $N_0$ such that for every integer $N\\ge\\max\\{2,N_0\\}$ the graph $\\Gamma(\\mathbb Z/N\\mathbb Z)$ admits a closed unit-cube representation of some dimension $d$ with\n$$d\\le C\\bigl(a(N)+\\lceil\\log_2 N\\rceil\\bigr).$$",
+      "title": "Chandran–Sahoo Question 3.1 on the cubicity upper bound for zero-divisor graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标以闭单位立方体的精确交图表示表述该上界，使用先于模数选定的统一自然数常数和截点。固定的 TrureTuring 声明给出其否定，可用于后续否证投稿。",
+      "credit": "原问题由 L. Sunil Chandran 与 Suraj Kumar Sahoo 于 2025 年 5 月 18 日的 arXiv:2505.12376v1 第 10 页提出，原有推论 2.9 亦归原作者。后续形式化否证引用固定提交中的 ChandranSahooCubicityRefutation.result 声明。",
+      "motivation": "原论文推论 2.9 给出含至少两个不同素因子的模数的立方度乘积型上界。问题 3.1 右侧询问能否对模数一致地改进为不同素因子个数与对数之和的量级。",
+      "statement": "当 $N\\to\\infty$ 时，是否有一致上界 $\\operatorname{cub}(\\Gamma(\\mathbb Z/N\\mathbb Z))=O(a(N)+\\log N)$？等价地，以 $2$ 为底取对数，所求上界要求存在自然数 $C$ 和 $N_0$，使得对每个整数 $N\\ge\\max\\{2,N_0\\}$，图 $\\Gamma(\\mathbb Z/N\\mathbb Z)$ 都有某个维数 $d$ 的闭单位立方体表示，且\n$$d\\le C\\bigl(a(N)+\\lceil\\log_2 N\\rceil\\bigr).$$",
+      "title": "Chandran–Sahoo 问题 3.1 的零因子图立方度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023608-1981-chandran-sahoo-question-3-1",
+  "review_scope": {
+    "boundary_cases": "Prime moduli and complete graphs may have dimension zero. Prime powers are covered by the source discussion and Theorem 1.4. The inequalities include the cutoff itself and allow closed endpoint intersections.",
+    "correspondence": {
+      "conclusion": "A uniform C and cutoff must bound a dimension that actually realizes the zero-divisor graph for each eligible N by C times the sum of the distinct-prime count and ceiling base-two logarithm. Existence below the bound is equivalent to bounding the minimum cubicity.",
+      "correspondence": "The frozen English README states exactly the definitions, eventual quantifiers and numerical upper bound implemented in Target.lean. Decoded English and Chinese publication fields express the same conditions. The pinned upstream claim has the same unfolded definitions and quantifier order, and result has type ¬ claim.",
+      "definitions": "Paper pages 1–2 define nonzero zero divisors, adjacency by vanishing product, and cubicity as the minimum dimension of a closed cube representation. The prime factorization notation supplies the distinct-prime count. Scale cubes of common positive side length to one. A finite point-cube representation can also be made unit-sized in the same dimension, with d = 0 already representing a complete graph.",
+      "hypotheses": "N is a natural modulus at least two and at least the uniform cutoff. Corollary 2.9 treats a ≥ 2; prime powers have boxicity at most one by the discussion on page 3, hence Theorem 1.4 gives the needed logarithmic upper estimate in that case. No reduced-ring condition applies to this subquestion.",
+      "reviewer": "site-review-okOO-0paP2Of2Qlf8vgfapg-XtdaGi8r6CT1-0nCmko",
+      "scope": "The source poses two inequalities and also asks for exact cubicity. This target registers the upper inequality alone as a separately answerable part of Question 3.1. The paper leaves this part open at its fixed date. The later fixed TrureTuring declaration is credited as the prior formal disproof.",
+      "source_statement": "Question 3.1, Section 3, printed/PDF page 10 of arXiv:2505.12376v1, asks whether Ω(log N) ≤ cub(Γ(Z_N)) ≤ O(a + log N). The registered title, source and statement explicitly select the right-hand upper estimate."
+    },
+    "dependencies": "Target.lean imports Mathlib for ZMod, SimpleGraph, real numbers, Fin, primeFactors.card and Nat.clog. The prepared Solution.lean separately imports the pinned TrureTuring refutation. Source admission and proof verification remain server-side.",
+    "domains": "N,C,N₀,d are naturals, with N ≥ 2 and N ≥ N₀. Vertices and nonzero annihilators are residues in ZMod N. Coordinates range over Fin d with real entries.",
+    "nonvacuity": "No modulus family is excluded by the cutoff: arbitrarily large composite moduli have nonzero zero divisors, and the representation and dimension constraints are imposed together.",
+    "preparer": "site-publication-69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
+    "reviewer": "site-review-okOO-0paP2Of2Qlf8vgfapg-XtdaGi8r6CT1-0nCmko",
+    "source_sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13",
+    "target_digest": "0d78210f95a4734e0602b92841052af50bc2f42d53dca798dd0dbf30b76f905d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "L. Sunil Chandran",
+      "Suraj Kumar Sahoo"
+    ],
+    "locator": "§3, printed and PDF p. 10, Question 3.1, the upper bound on the right of the displayed inequality.",
+    "path": "README.md",
+    "prior_credit": "Chandran and Sahoo posed Question 3.1 and established the upper bound in Corollary 2.9 for moduli with at least two distinct prime factors. The cited TrureTuring declaration refutes the uniform eventual upper bound posed in Question 3.1.",
+    "revision": "69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
+    "sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13"
+  },
+  "source_digest": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13",
+  "sources": {
+    "README.md": {
+      "sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Vertices are the nonzero zero divisors of the ring of residues modulo N. -/\nabbrev ChandranSahooCubicity.Vertex (N : ℕ) :=\n  {x : ZMod N // x ≠ 0 ∧ ∃ y : ZMod N, y ≠ 0 ∧ x * y = 0}\n\ndef ChandranSahooCubicity.zeroDivisorGraph (N : ℕ) :\n    SimpleGraph (ChandranSahooCubicity.Vertex N) where\n  Adj u v := u ≠ v ∧ u.val * v.val = 0\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by rw [mul_comm]; exact h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Closed unit cubes intersect exactly when their lower corners differ by at most one in each coordinate. -/\ndef ChandranSahooCubicity.UnitCubeRepresentation {V : Type} (G : SimpleGraph V) {d : ℕ}\n    (f : V → Fin d → ℝ) : Prop :=\n  ∀ u v, u ≠ v → (G.Adj u v ↔ ∀ k, |f u k - f v k| ≤ 1)\n\n/-- The proposed uniform eventual upper bound from Chandran and Sahoo's Question 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C N₀ : ℕ, ∀ (N : ℕ), 2 ≤ N → N₀ ≤ N →\n    ∃ (d : ℕ) (f : ChandranSahooCubicity.Vertex N → Fin d → ℝ),\n      ChandranSahooCubicity.UnitCubeRepresentation\n        (ChandranSahooCubicity.zeroDivisorGraph N) f ∧\n      d ≤ C * (N.primeFactors.card + Nat.clog 2 N)\n",
+    "state": "preparing",
+    "target_digest": "0d78210f95a4734e0602b92841052af50bc2f42d53dca798dd0dbf30b76f905d"
+  },
+  "target_id": "proposition"
+}

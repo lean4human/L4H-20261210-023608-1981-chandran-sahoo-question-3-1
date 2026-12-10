@@ -24,6 +24,30 @@
           "value": "若上界可取 $a(N)+\\log N$ 的量级，就能改进推论 2.9 的 $a(N)\\lceil\\log_2 N\\rceil$ 上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime moduli and complete graphs may have dimension zero. Prime powers are covered by the source discussion and Theorem 1.4. The inequalities include the cutoff itself and allow closed endpoint intersections.",
+        "correspondence": {
+          "conclusion": "A uniform C and cutoff must bound a dimension that actually realizes the zero-divisor graph for each eligible N by C times the sum of the distinct-prime count and ceiling base-two logarithm. Existence below the bound is equivalent to bounding the minimum cubicity.",
+          "correspondence": "The frozen English README states exactly the definitions, eventual quantifiers and numerical upper bound implemented in Target.lean. Decoded English and Chinese publication fields express the same conditions. The pinned upstream claim has the same unfolded definitions and quantifier order, and result has type ¬ claim.",
+          "definitions": "Paper pages 1–2 define nonzero zero divisors, adjacency by vanishing product, and cubicity as the minimum dimension of a closed cube representation. The prime factorization notation supplies the distinct-prime count. Scale cubes of common positive side length to one. A finite point-cube representation can also be made unit-sized in the same dimension, with d = 0 already representing a complete graph.",
+          "hypotheses": "N is a natural modulus at least two and at least the uniform cutoff. Corollary 2.9 treats a ≥ 2; prime powers have boxicity at most one by the discussion on page 3, hence Theorem 1.4 gives the needed logarithmic upper estimate in that case. No reduced-ring condition applies to this subquestion.",
+          "reviewer": "site-review-okOO-0paP2Of2Qlf8vgfapg-XtdaGi8r6CT1-0nCmko",
+          "scope": "The source poses two inequalities and also asks for exact cubicity. This target registers the upper inequality alone as a separately answerable part of Question 3.1. The paper leaves this part open at its fixed date. The later fixed TrureTuring declaration is credited as the prior formal disproof.",
+          "source_statement": "Question 3.1, Section 3, printed/PDF page 10 of arXiv:2505.12376v1, asks whether Ω(log N) ≤ cub(Γ(Z_N)) ≤ O(a + log N). The registered title, source and statement explicitly select the right-hand upper estimate."
+        },
+        "dependencies": "Target.lean imports Mathlib for ZMod, SimpleGraph, real numbers, Fin, primeFactors.card and Nat.clog. The prepared Solution.lean separately imports the pinned TrureTuring refutation. Source admission and proof verification remain server-side.",
+        "domains": "N,C,N₀,d are naturals, with N ≥ 2 and N ≥ N₀. Vertices and nonzero annihilators are residues in ZMod N. Coordinates range over Fin d with real entries.",
+        "evidence": {
+          "audit_sha256": "c017857034f08b15a0489aa5199511cc2638f12feeddea53ad26c31e76cd05b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b58a4fd210e8c6350d60dd4bff86d60403668d64e9ee6fe4ea63ac649b2c315"
+        },
+        "nonvacuity": "No modulus family is excluded by the cutoff: arbitrarily large composite moduli have nonzero zero divisors, and the representation and dimension constraints are imposed together.",
+        "preparer": "site-publication-69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
+        "reviewer": "site-review-okOO-0paP2Of2Qlf8vgfapg-XtdaGi8r6CT1-0nCmko",
+        "source_sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13",
+        "target_digest": "0d78210f95a4734e0602b92841052af50bc2f42d53dca798dd0dbf30b76f905d"
+      },
       "source": {
         "authors": [
           "L. Sunil Chandran",
@@ -35,7 +59,7 @@
         "revision": "69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
         "sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d78210f95a4734e0602b92841052af50bc2f42d53dca798dd0dbf30b76f905d"
     }
   }
