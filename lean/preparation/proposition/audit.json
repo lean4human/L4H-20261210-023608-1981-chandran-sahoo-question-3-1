@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Prime powers have exactly one distinct prime factor and composite moduli with several primes have the corresponding set cardinality.",
+      "clause": "prime-factor-count",
+      "conclusion": "The count enters additively in the claimed upper bound, exactly as a in the right-hand side of Question 3.1.",
+      "definitions": "On positive natural moduli, primeFactors is the finite set of distinct prime divisors, and its card is a(N).",
+      "dependencies": "Mathlib supplies Nat.primeFactors and Finset.card; the paper identifies a by its prime-factorization notation in Sections 1 and 2.",
+      "hypotheses": "N is a natural number with 2 ≤ N, so its prime factorization exists with at least one distinct prime factor.",
+      "nonvacuity": "The hypotheses allow arbitrarily large moduli and arbitrarily large numbers of distinct prime factors.",
+      "quantifiers": "For every modulus N at least two, the same counting function a(N) is used in the eventual estimate.",
+      "scope_and_credit": "The counting convention and asymptotic question belong to Chandran and Sahoo, arXiv:2505.12376v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The annihilator may equal x when x is a nonzero square-zero residue. Prime moduli may have an empty vertex type.",
+      "clause": "vertex-domain",
+      "conclusion": "The graph vertex type consists of precisely Z(R) for R = Z/NZ, with zero excluded and no additional restrictions on y.",
+      "definitions": "ZMod N is the ring of residue classes; the subtype retains exactly the nonzero elements with a nonzero annihilator.",
+      "dependencies": "The paper defines Z(R) on page 1 and uses it in Definition 1.1 on page 2. Mathlib provides ZMod and its ring operations.",
+      "hypotheses": "The modulus is at least two in the target, so the residue ring is finite and the quantified annihilator lies in that same ring.",
+      "nonvacuity": "For composite moduli such as N = 4, nonzero proper factors provide vertices, and the target also includes arbitrarily large composite moduli.",
+      "quantifiers": "For every allowed N and each residue x, membership requires existence of a residue y satisfying both nonzero and annihilation conditions.",
+      "scope_and_credit": "This is Anderson-style zero-divisor graph terminology as adopted by Chandran and Sahoo in Section 1, not the graph with all ring elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with square zero has no edge to itself. Symmetry follows from commuting the two residue factors.",
+      "clause": "adjacency",
+      "conclusion": "Two distinct vertices are adjacent if and only if their product vanishes, matching the rule in Definition 1.1.",
+      "definitions": "The subtype values u.val and v.val represent the actual residues, and their product is computed in ZMod N.",
+      "dependencies": "The graph is a Mathlib SimpleGraph, with symmetry and looplessness supplied by the displayed definitions.",
+      "hypotheses": "Both u and v already satisfy the nonzero-zero-divisor conditions and the simple graph excludes self-loops.",
+      "nonvacuity": "Distinct vertices may be adjacent or nonadjacent depending on their products, so this predicate is a genuine graph relation.",
+      "quantifiers": "For any pair u and v of graph vertices, adjacency is the conjunction of distinctness and annihilation in the residue ring.",
+      "scope_and_credit": "Page 2 of Chandran and Sahoo adopts the simple zero-divisor graph on Z(R) with the adjacency rule from the preceding paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is permitted. The coordinate condition then holds vacuously and represents a complete graph, consistent with page 2. Equality at distance one gives intersection at a closed endpoint.",
+      "clause": "cube-representation",
+      "conclusion": "The biconditional represents the exact intersection graph. For finite graphs a representation of dimension at most B is equivalent to cubicity at most B by the minimum definition.",
+      "definitions": "A vector of lower corners in real d-space represents a product of closed intervals of length one. Overlap in each coordinate is equivalent to an absolute difference at most one.",
+      "dependencies": "The real absolute value and Fin d index type are supplied by Mathlib. A common positive side length in the paper is normalized by scaling, and finite degenerate point representations can be separated without increasing dimension.",
+      "hypotheses": "The dimension d is a natural number, and f maps each graph vertex to a function from Fin d to the real numbers.",
+      "nonvacuity": "A finite simple graph admits a cube representation, and the minimal dimension is constrained by both adjacency and nonadjacency. Zero side length, when allowed, gives a disjoint union of cliques and can be replaced in positive dimension by separated unit cubes.",
+      "quantifiers": "For all distinct vertices u and v, the edge condition is equivalent to the distance bound for every coordinate k of Fin d.",
+      "scope_and_credit": "The representation paragraph before Definition 1.2 and Definition 1.3 on paper page 2 define cubes and cubicity. The fixed archive records the normalization to closed unit cubes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may be zero, and N = 2 is included whenever eligible. Restrictions to at least two distinct primes in Corollary 2.9 cause no upper-bound mismatch: for prime powers the paper gives boxicity at most one and Theorem 1.4 gives logarithmic cubicity.",
+      "clause": "uniform-eventual-quantifiers",
+      "conclusion": "Each eligible modulus must admit some dimension and cube representation meeting the conjunctive bound in the target.",
+      "definitions": "The natural cutoff and two inequalities express N ≥ max(2,N₀). This is the usual uniform eventual big-O quantifier pattern.",
+      "dependencies": "Question 3.1 on page 10 asks the upper estimate in big-O notation. Theorem 1.4 on page 2 and the prime-power discussion on page 3 support the all-moduli reading of that upper estimate.",
+      "hypotheses": "All moduli at least two and at least the cutoff are tested. There is no constraint that C or the cutoff depend on the number of prime factors.",
+      "nonvacuity": "For every natural cutoff there are arbitrarily large moduli beyond it, including moduli with at least two distinct primes.",
+      "quantifiers": "One natural constant C and cutoff N₀ are chosen before every modulus N, and dimension d and representation f may depend on that modulus.",
+      "scope_and_credit": "The proposed uniform eventual assertion is the right-hand component of Chandran and Sahoo Question 3.1. The left-hand logarithmic lower-bound question remains a separate source coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base conversion changes a fixed positive factor. For N ≥ 2, the ceiling of log₂ N lies between log₂ N and 2 log₂ N, so both changes and rounding a real constant upward can be absorbed into a uniform natural C.",
+      "clause": "upper-bound",
+      "conclusion": "The natural inequality expresses precisely the uniform upper estimate cub(Γ(Z/NZ)) = O(a(N) + log N), using the existence characterization of the minimum.",
+      "definitions": "Nat.clog 2 N is the ceiling of base-two logarithm for positive N. The prime-factor cardinality is a(N), with ordinary natural addition and multiplication.",
+      "dependencies": "Mathlib supplies Nat.clog, finite prime-factor counting and natural arithmetic. The fixed upstream claim at lines 426–430 has the same bound and result at line 433 negates that claim.",
+      "hypotheses": "N ≥ 2 ensures a positive logarithm and valid factor counting. Requiring the representation predicate together with the inequality links this dimension to the graph.",
+      "nonvacuity": "The bound concerns actual representations of every eligible graph, including the moduli obstructing the uniform estimate in the fixed upstream result.",
+      "quantifiers": "For each eligible N, the existential natural dimension of the exact representation is bounded by the same natural C chosen before N.",
+      "scope_and_credit": "The upper-bound question belongs to Chandran and Sahoo in the 18 May 2025 preprint. The recorded TrureTuring result supplies a later formal disproof, with publication priority left open by its archive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b58a4fd210e8c6350d60dd4bff86d60403668d64e9ee6fe4ea63ac649b2c315",
+  "repository": "lean4human/L4H-20261210-023608-1981-chandran-sahoo-question-3-1",
+  "reviewer_operation": "site-review-okOO-0paP2Of2Qlf8vgfapg-XtdaGi8r6CT1-0nCmko",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed paper, including the introduction and definitions on pp. 1–2, the factorization and prime-power discussion on p. 3, Corollary 2.9 on p. 8, and all of the conclusion on p. 10, with the frozen README mathematical section, decoded bilingual publication fields, and frozen Target.lean. The six clauses account for the distinct-prime count, vertex set, adjacency rule, normalized cube representation and minimum dimension, uniform eventual quantification, and numerical upper bound. The right-hand assertion is independently posed in Question 3.1. Its left-hand inequality, the broader exact cubicity question, and the reduced-ring and cograph-dimension questions have separate source coordinates. The registered attribution and open-as-of date match the paper; the later declared refutation is cited separately. The Lean target and pinned claim agree in definitions, domains, quantifiers and inequality after unfolding the named definitions.",
+  "source_digest": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13",
+  "target_id": "proposition"
+}
