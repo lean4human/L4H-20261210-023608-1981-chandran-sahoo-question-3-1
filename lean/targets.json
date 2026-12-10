@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023608-1981-chandran-sahoo-question-3-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does $\\operatorname{cub}(\\Gamma(\\mathbb Z/N\\mathbb Z))=O(a(N)+\\log N)$ hold uniformly as $N\\to\\infty$? In the equivalent base-two formulation, the proposed bound requires natural numbers $C$ and $N_0$ such that for every integer $N\\ge\\max\\{2,N_0\\}$ the graph $\\Gamma(\\mathbb Z/N\\mathbb Z)$ admits a closed unit-cube representation of some dimension $d$ with\n$$d\\le C\\bigl(a(N)+\\lceil\\log_2 N\\rceil\\bigr).$$",
+          "title": "Chandran–Sahoo Question 3.1 on the cubicity upper bound for zero-divisor graphs",
+          "value": "A bound of order $a(N)+\\log N$ would improve the $a(N)\\lceil\\log_2 N\\rceil$ estimate from Corollary 2.9."
+        },
+        "zh": {
+          "statement": "当 $N\\to\\infty$ 时，是否有一致上界 $\\operatorname{cub}(\\Gamma(\\mathbb Z/N\\mathbb Z))=O(a(N)+\\log N)$？等价地，以 $2$ 为底取对数，所求上界要求存在自然数 $C$ 和 $N_0$，使得对每个整数 $N\\ge\\max\\{2,N_0\\}$，图 $\\Gamma(\\mathbb Z/N\\mathbb Z)$ 都有某个维数 $d$ 的闭单位立方体表示，且\n$$d\\le C\\bigl(a(N)+\\lceil\\log_2 N\\rceil\\bigr).$$",
+          "title": "Chandran–Sahoo 问题 3.1 的零因子图立方度上界",
+          "value": "若上界可取 $a(N)+\\log N$ 的量级，就能改进推论 2.9 的 $a(N)\\lceil\\log_2 N\\rceil$ 上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "L. Sunil Chandran",
+          "Suraj Kumar Sahoo"
+        ],
+        "locator": "§3, printed and PDF p. 10, Question 3.1, the upper bound on the right of the displayed inequality.",
+        "path": "README.md",
+        "prior_credit": "Chandran and Sahoo posed Question 3.1 and established the upper bound in Corollary 2.9 for moduli with at least two distinct prime factors. The cited TrureTuring declaration refutes the uniform eventual upper bound posed in Question 3.1.",
+        "revision": "69b2672d286c7393e95aa2e8cb5bf0e4cd4dbdde",
+        "sha256": "6e6ddc66e190865696f4e1760f534b69c321fa316daa15e7695e58f566b7ff13"
+      },
+      "state": "preparing",
+      "target_digest": "0d78210f95a4734e0602b92841052af50bc2f42d53dca798dd0dbf30b76f905d"
+    }
+  }
 }
